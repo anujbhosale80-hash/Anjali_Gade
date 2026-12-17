@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetLearn Pro | Networking Academy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">NetLearn<span>Pro.</span></div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="#home" class="nav-link active">🏠 Dashboard</a>
+        <a href="#courses" class="nav-link">📚 Courses</a>
+        <a href="#features" class="nav-link">🧪 Practical Labs</a>
+        <a href="#about" class="nav-link">ℹ️ About Project</a>
+
+        <div class="sidebar-bottom">
+            <p>COMPUTER NETWORKING</p>
+            <span>Learn • Explore • Understand</span>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <p class="tag">LEARNING MANAGEMENT PLATFORM</p>
+                <h2>Student Dashboard</h2>
+            </div>
+
+            <div class="top-actions">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search networking topics..."
+                >
+
+                <button id="themeToggle" class="theme-btn">
+                    ☀️ Light Mode
+                </button>
+            </div>
+        </header>
+
+        <!-- HERO -->
+        <section class="welcome" id="home">
+            <div>
+                <p class="tag">WELCOME TO NETLEARN PRO</p>
+                <h1>Explore the World of<br>
+                    <span>Computer Networking.</span>
+                </h1>
+                <p>
+                    Learn network architecture, protocols, IP addressing
+                    and communication through interactive educational content.
+                </p>
+                <a href="#courses" class="primary-btn">
+                    Start Learning →
+                </a>
+            </div>
+
+            <div class="welcome-icon">🌐</div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats">
+            <div class="stat-card">
+                <span>📚</span>
+                <p>Available Topics</p>
+                <h2>07</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>🎯</span>
+                <p>Featured Courses</p>
+                <h2>04</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>💻</span>
+                <p>Learning Mode</p>
+                <h2 class="stat-label">Self-paced</h2>
+            </div>
+        </section>
+
+        <!-- COURSES -->
+        <section class="courses" id="courses">
+
+            <div class="section-heading">
+                <div>
+                    <p class="tag">YOUR LEARNING PATH</p>
+                    <h2>Networking Courses</h2>
+                </div>
+                <span id="courseCount">4 courses</span>
+            </div>
+
+            <div class="course-grid" id="courseGrid">
+
+                <article class="course-card">
+                    <div class="course-icon">🌐</div>
+                    <span class="level">FUNDAMENTALS</span>
+                    <h3>OSI Model</h3>
+                    <p>
+                        Understand the seven layers of network
+                        communication and their functions.
+                    </p>
+                    <a href="modules/topology.html">Explore Course →</a>
+                </article>
+
+                <article class="course-card">
+                    <div class="course-icon">🔗</div>
+                    <span class="level">NETWORK DESIGN</span>
+                    <h3>Network Topologies</h3>
+                    <p>
+                        Learn bus, star, ring, mesh and hybrid
+                        network structures.
+                    </p>
+                    <a href="modules/topology.html">Explore Course →</a>
+                </article>
+
+                <article class="course-card">
+                    <div class="course-icon">📡</div>
+                    <span class="level">IP FUNDAMENTALS</span>
+                    <h3>IP Addressing</h3>
+                    <p>
+                        Explore IPv4, IPv6, subnet masks
+                        and IP addressing concepts.
+                    </p>
+                    <a href="modules/topology.html">Explore Course →</a>
+                </article>
+
+                <article class="course-card">
+                    <div class="course-icon">⚙️</div>
+                    <span class="level">COMMUNICATION</span>
+                    <h3>Network Protocols</h3>
+                    <p>
+                        Understand TCP, UDP, HTTP, HTTPS,
+                        DNS, FTP and DHCP.
+                    </p>
+                    <a href="modules/topology.html">Explore Course →</a>
+                </article>
+
+
+
+<article class="course-card">
+    <div class="course-icon">📦</div>
+    <span class="level">ADVANCED</span>
+    <h3>Packet Transmission Simulator</h3>
+    <p>Learn how data packets travel from one computer to another through routers.</p>
+    <a href="modules/packet-simulator.html">Explore Simulator →</a>
+</article>
+
+<article class="course-card">
+    <div class="course-icon">🧠</div>
+    <span class="level">INTERACTIVE</span>
+    <h3>Networking Quiz</h3>
+    <p>Test your networking knowledge with 20 interactive questions and instant results.</p>
+    <a href="modules/network-quiz.html">Start Quiz →</a>
+</article>
+
+<article class="course-card">
+    <div class="course-icon">🎓</div>
+    <span class="level">STUDENT AREA</span>
+    <h3>Student Dashboard</h3>
+    <p>Track your learning progress, completed modules and quiz performance.</p>
+    <a href="modules/dashboard.html">Open Dashboard →</a>
+</article>
+<article class="course-card">
+    <div class="course-icon">🔐</div>
+    <span class="level">ADVANCED</span>
+    <h3>Network Security Academy</h3>
+    <p>Explore firewalls, encryption, network attacks and secure protocols.</p>
+    <a href="modules/network-security.html">Explore Course →</a>
+</article>
+
+
+            </div>
+
+            <p id="noResults" class="no-results" hidden>
+                No matching courses found. Try another search.
+            </p>
+
+        </section>
+
+        <!-- FEATURES -->
+        <section class="features" id="features">
+            <p class="tag">PRACTICAL LEARNING</p>
+            <h2>Explore Our Learning Tools</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span>🧪</span>
+                    <h3>Network Labs</h3>
+                    <p>Understand networking through practical demonstrations.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span>🧠</span>
+                    <h3>Knowledge Tests</h3>
+                    <p>Test your understanding of computer networks.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span>📊</span>
+                    <h3>Visual Learning</h3>
+                    <p>Explore networking concepts through diagrams.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about" id="about">
+            <p class="tag">ABOUT THE PROJECT</p>
+            <h2>What is NetLearn Pro?</h2>
+            <p>
+                NetLearn Pro is an educational website developed
+                using HTML, CSS and JavaScript to make computer
+                networking easier to understand for engineering students.
+            </p>
+        </section>
+
+        <footer>
+            <p>© <span id="year"></span> NetLearn Pro | Computer Networking Project</p>
+            <p>Designed for Engineering Students</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

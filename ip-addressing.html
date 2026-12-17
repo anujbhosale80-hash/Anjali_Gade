@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IP Addressing Academy | NetLearn Pro</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .ip-page {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .ip-header {
+            margin-bottom: 30px;
+        }
+
+        .ip-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .ip-card {
+            background: var(--card-bg, #17243b);
+            border: 1px solid var(--border-color, #293954);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 22px;
+        }
+
+        .ip-card h2 {
+            margin-bottom: 18px;
+        }
+
+        .ip-input {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid var(--border-color, #293954);
+            border-radius: 8px;
+            background: #0f172a;
+            color: white;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .ip-button {
+            padding: 12px 20px;
+            margin-top: 10px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .ip-result {
+            margin-top: 20px;
+            padding: 18px;
+            background: #0f172a;
+            border-radius: 10px;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+        }
+
+        .ip-result strong {
+            color: #60a5fa;
+        }
+
+        .back-link {
+            color: #60a5fa;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        @media(max-width: 750px) {
+            .ip-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="ip-page">
+
+    <a href="../index.html" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <header class="ip-header">
+        <h1>IP Addressing Academy</h1>
+        <p>
+            Learn IPv4, IPv6, binary addressing and subnetting
+            with interactive tools.
+        </p>
+    </header>
+
+    <section class="ip-grid">
+
+        <div class="ip-card">
+            <h2>IPv4 Explorer</h2>
+
+            <p>Enter an IPv4 address:</p>
+
+            <input
+                type="text"
+                id="ipv4Input"
+                class="ip-input"
+                placeholder="Example: 192.168.1.10"
+            >
+
+            <button class="ip-button" onclick="analyzeIPv4()">
+                Analyze IPv4
+            </button>
+
+            <div id="ipv4Result" class="ip-result">
+                Your IPv4 analysis will appear here.
+            </div>
+        </div>
+
+        <div class="ip-card">
+            <h2>IPv6 Explorer</h2>
+
+            <p>Enter an IPv6 address:</p>
+
+            <input
+                type="text"
+                id="ipv6Input"
+                class="ip-input"
+                placeholder="Example: 2001:db8::1"
+            >
+
+            <button class="ip-button" onclick="analyzeIPv6()">
+                Analyze IPv6
+            </button>
+
+            <div id="ipv6Result" class="ip-result">
+                Your IPv6 analysis will appear here.
+            </div>
+        </div>
+
+    </section>
+
+    <section class="ip-card">
+        <h2>IPv4 Subnet Calculator</h2>
+
+        <p>Enter an IPv4 address:</p>
+
+        <input
+            type="text"
+            id="subnetIP"
+            class="ip-input"
+            placeholder="192.168.1.10"
+        >
+
+        <p>Enter CIDR prefix:</p>
+
+        <input
+            type="number"
+            id="subnetPrefix"
+            class="ip-input"
+            placeholder="24"
+            min="0"
+            max="32"
+            value="24"
+        >
+
+        <button class="ip-button" onclick="calculateSubnet()">
+            Calculate Subnet
+        </button>
+
+        <div id="subnetResult" class="ip-result">
+            Subnet calculation will appear here.
+        </div>
+    </section>
+
+</main>
+
+<script>
+function validIPv4(ip) {
+    const parts = ip.split(".");
+
+    return parts.length === 4 &&
+        parts.every(part =>
+            /^\d+$/.test(part) &&
+            Number(part) >= 0 &&
+            Number(part) <= 255
+        );
+}
+
+function analyzeIPv4() {
+    const ip = document.getElementById("ipv4Input").value.trim();
+    const result = document.getElementById("ipv4Result");
+
+    if (!validIPv4(ip)) {
+        result.textContent = "Invalid IPv4 address. Example: 192.168.1.10";
+        return;
+    }
+
+    const octets = ip.split(".").map(Number);
+
+    const binary = octets.map(number =>
+        number.toString(2).padStart(8, "0")
+    ).join(".");
+
+    let addressType = "Public or other address range";
+
+    if (octets[0] === 10) {
+        addressType = "Private IPv4 address";
+    } else if (octets[0] === 172 &&
+               octets[1] >= 16 && octets[1] <= 31) {
+        addressType = "Private IPv4 address";
+    } else if (octets[0] === 192 && octets[1] === 168) {
+        addressType = "Private IPv4 address";
+    } else if (octets[0] === 127) {
+        addressType = "Loopback address";
+    }
+
+    result.innerHTML = `
+        <strong>IPv4 Address:</strong> ${ip}<br>
+        <strong>Binary:</strong> ${binary}<br>
+        <strong>Address Type:</strong> ${addressType}<br>
+        <strong>Total Bits:</strong> 32 bits
+    `;
+}
+
+function analyzeIPv6() {
+    const ip = document.getElementById("ipv6Input").value.trim();
+    const result = document.getElementById("ipv6Result");
+
+    const valid =
+        ip.includes(":") &&
+        /^[0-9a-fA-F:]+$/.test(ip) &&
+        ip.split("::").length <= 2 &&
+        ip.split(":").every(part => part.length <= 4);
+
+    if (!valid) {
+        result.textContent = "Please enter a valid-looking IPv6 address.";
+        return;
+    }
+
+    result.innerHTML = `
+        <strong>IPv6 Address:</strong> ${ip}<br>
+        <strong>Address Family:</strong> IPv6<br>
+        <strong>Address Size:</strong> 128 bits<br>
+        <strong>Format:</strong> Hexadecimal
+    `;
+}
+
+function calculateSubnet() {
+    const ip = document.getElementById("subnetIP").value.trim();
+    const prefix = Number(document.getElementById("subnetPrefix").value);
+    const result = document.getElementById("subnetResult");
+
+    if (!validIPv4(ip) ||
+        !Number.isInteger(prefix) ||
+        prefix < 0 || prefix > 32) {
+        result.textContent =
+            "Enter a valid IPv4 address and CIDR prefix (0–32).";
+        return;
+    }
+
+    const octets = ip.split(".").map(Number);
+
+    const address =
+        (((octets[0] * 256 + octets[1]) * 256 +
+        octets[2]) * 256 + octets[3]);
+
+    const mask = prefix === 0
+        ? 0
+        : (0xFFFFFFFF << (32 - prefix)) >>> 0;
+
+    const network = (address & mask) >>> 0;
+    const broadcast = (network | (~mask >>> 0)) >>> 0;
+
+    function toIP(number) {
+        return [
+            (number >>> 24) & 255,
+            (number >>> 16) & 255,
+            (number >>> 8) & 255,
+            number & 255
+        ].join(".");
+    }
+
+    const subnetMask = toIP(mask);
+    const networkIP = toIP(network);
+    const broadcastIP = toIP(broadcast);
+
+    const totalAddresses = Math.pow(2, 32 - prefix);
+
+    let usableHosts = totalAddresses;
+
+    if (prefix <= 30) {
+        usableHosts = totalAddresses - 2;
+    } else if (prefix === 31) {
+        usableHosts = 2;
+    } else {
+        usableHosts = 1;
+    }
+
+    result.innerHTML = `
+        <strong>IP Address:</strong> ${ip}<br>
+        <strong>CIDR Prefix:</strong> /${prefix}<br>
+        <strong>Subnet Mask:</strong> ${subnetMask}<br>
+        <strong>Network Address:</strong> ${networkIP}<br>
+        <strong>Broadcast Address:</strong> ${broadcastIP}<br>
+        <strong>Total Addresses:</strong> ${totalAddresses}<br>
+        <strong>Usable Host Count:</strong> ${usableHosts}
+    `;
+}
+
+// Automatic module completion tracking
+localStorage.setItem("completedModules",
+    JSON.stringify([
+        ...new Set([
+            ...JSON.parse(localStorage.getItem("completedModules") || "[]"),
+            "ip-addressing"
+        ])
+    ])
+);
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Protocol Library | NetLearn Pro</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .protocol-container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .protocol-container h1 {
+            margin-bottom: 10px;
+        }
+
+        .protocol-search {
+            width: 100%;
+            padding: 14px;
+            margin: 25px 0;
+            border-radius: 10px;
+            border: 1px solid #777;
+            font-size: 16px;
+        }
+
+        .protocol-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .protocol-card {
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #526078;
+            background: rgba(100, 120, 160, 0.10);
+        }
+
+        .protocol-card h2 {
+            margin-top: 0;
+            color: #38a5ff;
+        }
+
+        .protocol-card p {
+            line-height: 1.6;
+        }
+
+        .protocol-port {
+            font-weight: bold;
+            color: #16b981;
+        }
+
+        .no-results {
+            display: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="protocol-container">
+
+    <h1>Network Protocol Library</h1>
+    <p>Explore important computer networking protocols, their functions and port numbers.</p>
+
+    <input
+        type="text"
+        id="searchInput"
+        class="protocol-search"
+        placeholder="Search protocols... (Example: HTTP, DNS, TCP)"
+        oninput="searchProtocols()"
+    >
+
+    <div class="protocol-grid" id="protocolGrid">
+
+        <div class="protocol-card">
+            <h2>HTTP</h2>
+            <p><b>Full Form:</b> Hypertext Transfer Protocol</p>
+            <p>Used to transfer web pages and other resources between browsers and web servers.</p>
+            <p>Port: <span class="protocol-port">TCP 80</span></p>
+            <p><b>Example:</b> Opening a normal HTTP website.</p>
+        </div>
+
+        <div class="protocol-card">
+            <h2>HTTPS</h2>
+            <p><b>Full Form:</b> Hypertext Transfer Protocol Secure</p>
+            <p>Secure version of HTTP. It uses encryption through TLS to protect communication.</p>
+            <p>Port: <span class="protocol-port">TCP 443</span></p>
+            <p><b>Example:</b> Online banking and secure websites.</p>
+        </div>
+
+        <div class="protocol-card">
+            <h2>TCP</h2>
+            <p><b>Full Form:</b> Transmission Control Protocol</p>
+            <p>Provides reliable, connection-oriented data delivery with error checking and retransmission.</p>
+            <p>Port: <span class="protocol-port">No single default port</span></p>
+            <p><b>Example:</b> Web browsing and file transfers.</p>
+        </div>
+
+        <div class="protocol-card">
+            <h2>UDP</h2>
+            <p><b>Full Form:</b> User Datagram Protocol</p>
+            <p>Provides fast, connectionless communication without guaranteeing delivery.</p>
+            <p>Port: <span class="protocol-port">No single default port</span></p>
+            <p><b>Example:</b> Live streaming and online gaming.</p>
+        </div>
+
+        <div class="protocol-card">
+            <h2>DNS</h2>
+            <p><b>Full Form:</b> Domain Name System</p>
+            <p>Converts domain names into IP addresses so devices can locate servers.</p>
+            <p>Port: <span class="protocol-port">TCP/UDP 53</span></p>
+            <p><b>Example:</b> Finding the IP address of google.com.</p>
+        </div>
+
+        <div class="protocol-card">
+            <h2>DHCP</h2>
+            <p><b>Full Form:</b> Dynamic Host Configuration Protocol</p>
+            <p>Automatically provides devices with IP addresses and other network settings.</p>
+            <p>Port: <span class="protocol-port">UDP 67/68</span></p>
+            <p><b>Example:</b> Connecting your phone to Wi-Fi.</p>
+        </div>
+
+        <div class="protocol-card">
+            <h2>FTP</h2>
+            <p><b>Full Form:</b> File Transfer Protocol</p>
+            <p>Used to transfer files between computers over a network.</p>
+            <p>Port: <span class="protocol-port">TCP 20/21</span></p>
+            <p><b>Example:</b> Uploading files to a server.</p>
+        </div>
+
+        <div class="protocol-card">
+            <h2>SMTP</h2>
+            <p><b>Full Form:</b> Simple Mail Transfer Protocol</p>
+            <p>Used to send and relay email messages between mail servers.</p>
+            <p>Port: <span class="protocol-port">TCP 25</span></p>
+            <p><b>Example:</b> Sending an email.</p>
+        </div>
+
+        <div class="protocol-card">
+            <h2>SSH</h2>
+            <p><b>Full Form:</b> Secure Shell</p>
+            <p>Provides secure remote access to computers through an encrypted connection.</p>
+            <p>Port: <span class="protocol-port">TCP 22</span></p>
+            <p><b>Example:</b> Remotely managing a Linux server.</p>
+        </div>
+
+        <div class="protocol-card">
+            <h2>ICMP</h2>
+            <p><b>Full Form:</b> Internet Control Message Protocol</p>
+            <p>Used for network error reporting and diagnostic messages.</p>
+            <p>Port: <span class="protocol-port">No TCP/UDP port</span></p>
+            <p><b>Example:</b> The ping command.</p>
+        </div>
+
+    </div>
+
+    <p class="no-results" id="noResults">
+        No matching protocol found. Try another search.
+    </p>
+
+</main>
+
+<script>
+    function searchProtocols() {
+        const input = document
+            .getElementById("searchInput")
+            .value.toLowerCase();
+
+        const cards = document.querySelectorAll(".protocol-card");
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+
+            if (text.includes(input)) {
+                card.style.display = "block";
+                visibleCount++;
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        document.getElementById("noResults").style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+
+// Automatic module completion tracking
+localStorage.setItem("completedModules",
+    JSON.stringify([
+        ...new Set([
+            ...JSON.parse(localStorage.getItem("completedModules") || "[]"),
+            "protocols"
+        ])
+    ])
+);
+
+</script>
+
+</body>
+</html>

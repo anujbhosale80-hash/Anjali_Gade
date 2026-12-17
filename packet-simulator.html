@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packet Transmission Simulator | NetLearn Pro</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .simulator {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .network {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 15px;
+            margin: 50px 0;
+            padding: 35px 15px;
+            border: 1px solid #526078;
+            border-radius: 15px;
+            background: rgba(100, 120, 160, 0.10);
+        }
+
+        .device {
+            text-align: center;
+            min-width: 90px;
+        }
+
+        .device-icon {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        .device h3 {
+            font-size: 16px;
+        }
+
+        .connection {
+            height: 5px;
+            flex: 1;
+            min-width: 20px;
+            background: #64748b;
+            position: relative;
+        }
+
+        .packet {
+            width: 17px;
+            height: 17px;
+            background: #22c55e;
+            border-radius: 50%;
+            position: absolute;
+            top: -6px;
+            left: 0;
+            display: none;
+            box-shadow: 0 0 12px #22c55e;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .controls button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #2563eb;
+            color: white;
+            font-size: 15px;
+        }
+
+        .controls button:hover {
+            background: #1d4ed8;
+        }
+
+        .info {
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #526078;
+            line-height: 1.7;
+        }
+
+        @media(max-width: 550px) {
+            .network {
+                padding: 20px 5px;
+                gap: 5px;
+            }
+
+            .device {
+                min-width: 65px;
+            }
+
+            .device-icon {
+                font-size: 32px;
+            }
+
+            .device h3 {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="simulator">
+
+    <h1>Packet Transmission Simulator</h1>
+
+    <p>
+        Learn how a data packet travels from a sender to a receiver
+        through a network router.
+    </p>
+
+    <div class="network">
+
+        <div class="device">
+            <div class="device-icon">💻</div>
+            <h3>Sender</h3>
+            <small>Computer A</small>
+        </div>
+
+        <div class="connection">
+            <div class="packet" id="packet1"></div>
+        </div>
+
+        <div class="device">
+            <div class="device-icon">📡</div>
+            <h3>Router</h3>
+            <small>Network Device</small>
+        </div>
+
+        <div class="connection">
+            <div class="packet" id="packet2"></div>
+        </div>
+
+        <div class="device">
+            <div class="device-icon">🖥️</div>
+            <h3>Receiver</h3>
+            <small>Computer B</small>
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <button onclick="startSimulation()">Start</button>
+        <button onclick="pauseSimulation()">Pause</button>
+        <button onclick="resetSimulation()">Reset</button>
+    </div>
+
+    <div class="info">
+        <h2 id="stageTitle">Ready to Transmit</h2>
+        <p id="stageDescription">
+            Click Start to begin the packet transmission process.
+        </p>
+        <p><b>Current Stage:</b> <span id="stageNumber">0 / 4</span></p>
+    </div>
+
+</main>
+
+<script>
+    let stage = 0;
+    let progress = 0;
+    let timer = null;
+
+    const descriptions = [
+        "Ready to transmit data.",
+        "Computer A is creating a data packet.",
+        "The packet is travelling towards the router.",
+        "The router examines the destination and forwards the packet.",
+        "Computer B receives the packet successfully!"
+    ];
+
+    const titles = [
+        "Ready to Transmit",
+        "Packet Created",
+        "Packet Travelling",
+        "Router Forwarding",
+        "Packet Delivered"
+    ];
+
+    function updateStage() {
+        document.getElementById("stageTitle").textContent = titles[stage];
+        document.getElementById("stageDescription").textContent = descriptions[stage];
+        document.getElementById("stageNumber").textContent = stage + " / 4";
+
+        document.getElementById("packet1").style.display =
+            stage >= 2 && stage <= 3 ? "block" : "none";
+
+        document.getElementById("packet2").style.display =
+            stage >= 3 ? "block" : "none";
+    }
+
+    function startSimulation() {
+        if (timer !== null || stage >= 4) return;
+
+        if (stage === 0) {
+            stage = 1;
+            updateStage();
+        }
+
+        timer = setInterval(() => {
+            progress += 2;
+
+            if (stage === 1 && progress >= 100) {
+                stage = 2;
+                progress = 0;
+                updateStage();
+            } else if (stage === 2 && progress >= 100) {
+                stage = 3;
+                progress = 0;
+                updateStage();
+            } else if (stage === 3 && progress >= 100) {
+                stage = 4;
+                progress = 0;
+                updateStage();
+                clearInterval(timer);
+                timer = null;
+                return;
+            }
+
+            document.getElementById("packet1").style.left =
+                (stage === 2 ? progress : 100) + "%";
+
+            document.getElementById("packet2").style.left =
+                (stage === 3 ? progress : 100) + "%";
+        }, 50);
+    }
+
+    function pauseSimulation() {
+        clearInterval(timer);
+        timer = null;
+    }
+
+    function resetSimulation() {
+        pauseSimulation();
+
+        stage = 0;
+        progress = 0;
+
+        document.getElementById("packet1").style.left = "0%";
+        document.getElementById("packet2").style.left = "0%";
+
+        updateStage();
+    }
+
+    updateStage();
+
+// Automatic module completion tracking
+localStorage.setItem("completedModules",
+    JSON.stringify([
+        ...new Set([
+            ...JSON.parse(localStorage.getItem("completedModules") || "[]"),
+            "packet-simulator"
+        ])
+    ])
+);
+
+</script>
+
+</body>
+</html>

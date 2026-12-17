@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Networking Quiz | NetLearn Pro</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .quiz-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .quiz-box {
+            padding: 25px;
+            border: 1px solid #526078;
+            border-radius: 15px;
+            background: rgba(100, 120, 160, 0.10);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #334155;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #22c55e;
+            transition: width 0.3s;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 12px 0;
+            text-align: left;
+            border: 1px solid #64748b;
+            border-radius: 9px;
+            cursor: pointer;
+            background: transparent;
+            color: inherit;
+            font-size: 15px;
+        }
+
+        .option:hover:not(:disabled) {
+            background: rgba(37, 99, 235, 0.2);
+        }
+
+        .option:disabled {
+            cursor: not-allowed;
+            opacity: 0.85;
+        }
+
+        .correct {
+            background: #166534 !important;
+            color: white !important;
+        }
+
+        .wrong {
+            background: #991b1b !important;
+            color: white !important;
+        }
+
+        .feedback {
+            margin: 18px 0;
+            font-weight: bold;
+        }
+
+        .quiz-btn {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .quiz-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="quiz-container">
+
+    <h1>Computer Networking Quiz</h1>
+    <p>Test your knowledge of computer networking!</p>
+
+    <div class="quiz-box" id="quizBox">
+
+        <h3 id="questionNumber">Question 1 of 20</h3>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <h2 id="question">Loading question...</h2>
+
+        <div id="options"></div>
+
+        <p class="feedback" id="feedback"></p>
+
+        <p>Score: <span id="score">0</span></p>
+
+        <button class="quiz-btn" id="nextButton"
+            onclick="nextQuestion()" disabled>
+            Next Question →
+        </button>
+
+    </div>
+
+    <div class="quiz-box hidden" id="resultBox">
+        <h2>Quiz Completed! 🎉</h2>
+        <h1 id="finalScore">0 / 20</h1>
+        <p id="resultMessage"></p>
+        <p id="percentage"></p>
+
+        <button class="quiz-btn" onclick="restartQuiz()">
+            Restart Quiz
+        </button>
+    </div>
+
+</main>
+
+<script>
+
+const questions = [
+    {
+        question: "How many layers are in the OSI model?",
+        options: ["4", "5", "7", "8"],
+        answer: 2
+    },
+    {
+        question: "Which layer is responsible for routing?",
+        options: ["Physical", "Network", "Session", "Application"],
+        answer: 1
+    },
+    {
+        question: "What is the full form of TCP?",
+        options: [
+            "Transfer Control Protocol",
+            "Transmission Control Protocol",
+            "Transport Communication Protocol",
+            "Technical Control Protocol"
+        ],
+        answer: 1
+    },
+    {
+        question: "Which protocol is used to send emails?",
+        options: ["FTP", "HTTP", "SMTP", "DNS"],
+        answer: 2
+    },
+    {
+        question: "Which device connects different networks?",
+        options: ["Hub", "Router", "Repeater", "Keyboard"],
+        answer: 1
+    },
+    {
+        question: "What is the default port number of HTTP?",
+        options: ["21", "25", "80", "443"],
+        answer: 2
+    },
+    {
+        question: "Which protocol translates domain names into IP addresses?",
+        options: ["DNS", "FTP", "SMTP", "SSH"],
+        answer: 0
+    },
+    {
+        question: "Which layer handles MAC addresses?",
+        options: ["Network", "Transport", "Data Link", "Session"],
+        answer: 2
+    },
+    {
+        question: "What is the full form of LAN?",
+        options: [
+            "Local Area Network",
+            "Large Access Network",
+            "Logical Area Node",
+            "Local Access Node"
+        ],
+        answer: 0
+    },
+    {
+        question: "Which protocol provides reliable data delivery?",
+        options: ["UDP", "TCP", "IP", "ICMP"],
+        answer: 1
+    },
+    {
+        question: "How many bits are in an IPv4 address?",
+        options: ["16", "32", "64", "128"],
+        answer: 1
+    },
+    {
+        question: "Which device operates mainly at the Physical layer?",
+        options: ["Router", "Switch", "Hub", "Firewall"],
+        answer: 2
+    },
+    {
+        question: "Which topology uses a central device?",
+        options: ["Ring", "Bus", "Mesh", "Star"],
+        answer: 3
+    },
+    {
+        question: "What is the default port of HTTPS?",
+        options: ["80", "443", "53", "22"],
+        answer: 1
+    },
+    {
+        question: "Which protocol is used by the ping command?",
+        options: ["TCP", "UDP", "ICMP", "HTTP"],
+        answer: 2
+    },
+    {
+        question: "What is the full form of IP?",
+        options: [
+            "Internet Protocol",
+            "Internal Process",
+            "Information Port",
+            "Internet Program"
+        ],
+        answer: 0
+    },
+    {
+        question: "Which protocol automatically assigns IP addresses?",
+        options: ["DNS", "DHCP", "FTP", "SSH"],
+        answer: 1
+    },
+    {
+        question: "How many bits are in an IPv6 address?",
+        options: ["32", "64", "128", "256"],
+        answer: 2
+    },
+    {
+        question: "Which topology connects every node to every other node?",
+        options: ["Star", "Bus", "Full Mesh", "Ring"],
+        answer: 2
+    },
+    {
+        question: "Which protocol is commonly used for secure remote login?",
+        options: ["FTP", "SSH", "HTTP", "SMTP"],
+        answer: 1
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+
+    answered = false;
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("questionNumber").textContent =
+        `Question ${currentQuestion + 1} of ${questions.length}`;
+
+    document.getElementById("question").textContent = q.question;
+
+    document.getElementById("score").textContent = score;
+
+    document.getElementById("progressFill").style.width =
+        (currentQuestion / questions.length * 100) + "%";
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("nextButton").disabled = true;
+
+    const optionsBox = document.getElementById("options");
+    optionsBox.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.textContent = option;
+        button.className = "option";
+
+        button.onclick = () => checkAnswer(index, button);
+
+        optionsBox.appendChild(button);
+
+    });
+}
+
+function checkAnswer(selected, selectedButton) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const correctAnswer = questions[currentQuestion].answer;
+    const buttons = document.querySelectorAll(".option");
+
+    buttons.forEach((button, index) => {
+
+        button.disabled = true;
+
+        if (index === correctAnswer) {
+            button.classList.add("correct");
+        }
+
+    });
+
+    if (selected === correctAnswer) {
+
+        score++;
+
+        document.getElementById("feedback").textContent =
+            "Correct answer! Excellent work! 🎉";
+
+    } else {
+
+        selectedButton.classList.add("wrong");
+
+        document.getElementById("feedback").textContent =
+            "Incorrect! The correct answer is highlighted above.";
+
+    }
+
+    document.getElementById("score").textContent = score;
+
+    document.getElementById("nextButton").disabled = false;
+}
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+
+        loadQuestion();
+
+    } else {
+
+       showResult();
+
+    }
+}
+
+function showResult() {
+
+    document.getElementById("quizBox").classList.add("hidden");
+
+    document.getElementById("resultBox").classList.remove("hidden");
+
+    const percentage = Math.round(score / questions.length * 100);
+    localStorage.setItem("quizScore", percentage);
+
+    document.getElementById("finalScore").textContent =
+        score + " / " + questions.length;
+
+    document.getElementById("percentage").textContent =
+        "Your percentage: " + percentage + "%";
+
+    let message = "";
+
+    if (percentage >= 80) {
+        message = "Excellent! You have strong networking knowledge!";
+    } else if (percentage >= 50) {
+        message = "Good job! Keep practising to improve.";
+    } else {
+        message = "Keep learning! You will improve with practice.";
+    }
+
+    document.getElementById("resultMessage").textContent = message;
+
+    document.getElementById("progressFill").style.width = "100%";
+}
+
+function restartQuiz() {
+
+    currentQuestion = 0;
+    score = 0;
+
+    document.getElementById("quizBox").classList.remove("hidden");
+
+    document.getElementById("resultBox").classList.add("hidden");
+
+    loadQuestion();
+
+}
+
+loadQuestion();
+
+// Automatic module completion tracking
+localStorage.setItem("completedModules",
+    JSON.stringify([
+        ...new Set([
+            ...JSON.parse(localStorage.getItem("completedModules") || "[]"),
+            "network-quiz"
+        ])
+    ])
+);
+
+
+</script>
+
+</body>
+</html>

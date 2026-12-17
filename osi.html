@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSI Model Explorer | NetLearn Pro</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .osi-page {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .osi-header {
+            margin-bottom: 30px;
+        }
+
+        .osi-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .layer-list, .details-panel {
+            background: var(--card-bg, #17243b);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color, #293954);
+        }
+
+        .layer-button {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding: 15px;
+            margin: 8px 0;
+            border: 1px solid var(--border-color, #293954);
+            border-radius: 10px;
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        .layer-button:hover,
+        .layer-button.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .detail-item {
+            margin: 18px 0;
+            line-height: 1.6;
+        }
+
+        .detail-item strong {
+            display: block;
+            color: #60a5fa;
+            margin-bottom: 5px;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .navigation-buttons button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        .navigation-buttons button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+        @media(max-width: 750px) {
+            .osi-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="osi-page">
+
+        <a href="../index.html" class="back-link">← Back to Dashboard</a>
+
+        <header class="osi-header">
+            <h1>OSI Model Explorer</h1>
+            <p>Explore the seven layers of the OSI networking model interactively.</p>
+        </header>
+
+        <section class="osi-layout">
+
+            <div class="layer-list">
+                <h2>OSI Layers</h2>
+                <div id="layerButtons"></div>
+            </div>
+
+            <div class="details-panel">
+                <h2 id="layerTitle">Layer 7 – Application</h2>
+
+                <div class="detail-item">
+                    <strong>Description</strong>
+                    <span id="description"></span>
+                </div>
+
+                <div class="detail-item">
+                    <strong>Protocols / Technologies</strong>
+                    <span id="protocols"></span>
+                </div>
+
+                <div class="detail-item">
+                    <strong>Devices / Components</strong>
+                    <span id="devices"></span>
+                </div>
+
+                <div class="detail-item">
+                    <strong>Data Unit (PDU)</strong>
+                    <span id="pdu"></span>
+                </div>
+
+                <div class="detail-item">
+                    <strong>Real-world Example</strong>
+                    <span id="example"></span>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button id="previousBtn" onclick="changeLayer(-1)">← Previous</button>
+                    <button id="nextBtn" onclick="changeLayer(1)">Next →</button>
+                </div>
+            </div>
+
+        </section>
+
+<section class="details-panel" style="margin-top:30px;">
+    <h2>Data Encapsulation Simulator</h2>
+
+    <p id="simulationDescription">
+        Click Start Simulation to see how data travels
+        through the OSI layers.
+    </p>
+
+    <div style="background:#0f172a; padding:25px;
+                border-radius:12px; margin:20px 0;
+                text-align:center;">
+
+        <h3 id="simulationStage" style="color:#60a5fa;">
+            Ready to Start
+        </h3>
+
+        <div id="dataPacket"
+             style="background:#2563eb; color:white;
+                    padding:20px; border-radius:10px;
+                    margin:20px auto; max-width:300px;
+                    font-weight:bold;">
+            ORIGINAL DATA
+        </div>
+
+        <p id="simulationPDU" style="color:white;">
+            Waiting for simulation...
+        </p>
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button onclick="startSimulation()"
+                style="padding:12px 18px; background:#2563eb;
+                       color:white; border:0; border-radius:8px;">
+            Start Simulation
+        </button>
+
+        <button onclick="nextSimulationStep()"
+                style="padding:12px 18px; background:#16a34a;
+                       color:white; border:0; border-radius:8px;">
+            Next Step →
+        </button>
+
+        <button onclick="resetSimulation()"
+                style="padding:12px 18px; background:#64748b;
+                       color:white; border:0; border-radius:8px;">
+            Reset
+        </button>
+    </div>
+</section>
+
+    </main>
+
+    <script>
+        const osiLayers = [
+            {
+                name: "Application",
+                description: "Provides network services directly to user applications.",
+                protocols: "HTTP, HTTPS, FTP, SMTP, DNS",
+                devices: "Application software and network services",
+                pdu: "Data",
+                example: "Opening a website using a browser."
+            },
+            {
+                name: "Presentation",
+                description: "Handles data translation, formatting, encryption and compression.",
+                protocols: "TLS/SSL, JPEG, PNG, ASCII, UTF-8",
+                devices: "Software and encryption components",
+                pdu: "Data",
+                example: "Encrypting information before secure transmission."
+            },
+            {
+                name: "Session",
+                description: "Establishes, manages and terminates communication sessions.",
+                protocols: "RPC, NetBIOS, session-related SIP functions",
+                devices: "Session management software",
+                pdu: "Data",
+                example: "Managing an ongoing communication session."
+            },
+            {
+                name: "Transport",
+                description: "Provides end-to-end delivery, segmentation and flow control.",
+                protocols: "TCP, UDP",
+                devices: "Operating system networking stack",
+                pdu: "Segment / Datagram",
+                example: "Delivering data reliably or with low delay."
+            },
+            {
+                name: "Network",
+                description: "Handles logical addressing and routing between networks.",
+                protocols: "IPv4, IPv6, ICMP, IPsec",
+                devices: "Routers and Layer 3 switches",
+                pdu: "Packet",
+                example: "A router forwarding data to another network."
+            },
+            {
+                name: "Data Link",
+                description: "Transfers frames between devices on the same local network.",
+                protocols: "Ethernet, Wi-Fi MAC, PPP",
+                devices: "Switches, bridges and network interface cards",
+                pdu: "Frame",
+                example: "A switch forwarding an Ethernet frame."
+            },
+            {
+                name: "Physical",
+                description: "Transmits raw bits through a physical communication medium.",
+                protocols: "Ethernet physical standards, USB, Bluetooth PHY",
+                devices: "Cables, hubs, repeaters and connectors",
+                pdu: "Bits",
+                example: "Sending signals through a cable."
+            }
+        ];
+
+        let currentLayer = 0;
+
+        const layerButtons = document.getElementById("layerButtons");
+
+        function createLayerButtons() {
+            layerButtons.innerHTML = "";
+
+            osiLayers.forEach((layer, index) => {
+                const button = document.createElement("button");
+
+                button.className = "layer-button";
+                button.innerHTML = `
+                    <span>Layer ${7 - index} – ${layer.name}</span>
+                    <span>→</span>
+                `;
+
+                button.addEventListener("click", () => {
+                    currentLayer = index;
+                    showLayer();
+                });
+
+                layerButtons.appendChild(button);
+            });
+        }
+
+        function showLayer() {
+            const layer = osiLayers[currentLayer];
+
+            document.getElementById("layerTitle").textContent =
+                `Layer ${7 - currentLayer} – ${layer.name}`;
+
+            document.getElementById("description").textContent = layer.description;
+            document.getElementById("protocols").textContent = layer.protocols;
+            document.getElementById("devices").textContent = layer.devices;
+            document.getElementById("pdu").textContent = layer.pdu;
+            document.getElementById("example").textContent = layer.example;
+
+            document.querySelectorAll(".layer-button").forEach((button, index) => {
+                button.classList.toggle("active", index === currentLayer);
+            });
+
+            document.getElementById("previousBtn").disabled = currentLayer === 0;
+            document.getElementById("nextBtn").disabled =
+                currentLayer === osiLayers.length - 1;
+        }
+
+        function changeLayer(direction) {
+            const nextIndex = currentLayer + direction;
+
+            if (nextIndex >= 0 && nextIndex < osiLayers.length) {
+                currentLayer = nextIndex;
+                showLayer();
+            }
+        }
+
+const simulationSteps = [
+    {
+        stage: "Layer 7 - Application",
+        pdu: "Data",
+        description: "Application creates the original message."
+    },
+    {
+        stage: "Layer 6 - Presentation",
+        pdu: "Data",
+        description: "Data is formatted, encrypted or compressed."
+    },
+    {
+        stage: "Layer 5 - Session",
+        pdu: "Data",
+        description: "A communication session is managed."
+    },
+    {
+        stage: "Layer 4 - Transport",
+        pdu: "Segment",
+        description: "Transport adds its header to the data."
+    },
+    {
+        stage: "Layer 3 - Network",
+        pdu: "Packet",
+        description: "Network adds logical addressing."
+    },
+    {
+        stage: "Layer 2 - Data Link",
+        pdu: "Frame",
+        description: "Data Link adds a header and trailer."
+    },
+    {
+        stage: "Layer 1 - Physical",
+        pdu: "Bits",
+        description: "The frame is transmitted as bits."
+    },
+    {
+        stage: "Receiver - Physical",
+        pdu: "Bits",
+        description: "The receiving device receives the bits."
+    },
+    {
+        stage: "Receiver - Data Link",
+        pdu: "Frame",
+        description: "The Data Link layer processes the frame."
+    },
+    {
+        stage: "Receiver - Network",
+        pdu: "Packet",
+        description: "The Network layer processes the packet."
+    },
+    {
+        stage: "Receiver - Transport",
+        pdu: "Segment",
+        description: "The Transport layer processes the segment."
+    },
+    {
+        stage: "Receiver - Session, Presentation and Application",
+        pdu: "Original Data",
+        description: "The original message is reconstructed."
+    }
+];
+
+let simulationIndex = -1;
+
+function startSimulation() {
+    simulationIndex = 0;
+    showSimulationStep();
+}
+
+function nextSimulationStep() {
+    if (simulationIndex === -1) {
+        startSimulation();
+        return;
+    }
+
+    if (simulationIndex < simulationSteps.length - 1) {
+        simulationIndex++;
+        showSimulationStep();
+    }
+}
+
+function showSimulationStep() {
+    const step = simulationSteps[simulationIndex];
+
+    document.getElementById("simulationStage").textContent =
+        step.stage;
+
+    document.getElementById("simulationDescription").textContent =
+        step.description;
+
+    document.getElementById("simulationPDU").textContent =
+        "Data Unit: " + step.pdu;
+
+    document.getElementById("dataPacket").textContent =
+        step.pdu;
+
+    if (simulationIndex === simulationSteps.length - 1) {
+        document.getElementById("simulationDescription").textContent =
+            "Simulation completed! Original data has reached the receiver.";
+    }
+}
+
+function resetSimulation() {
+    simulationIndex = -1;
+
+    document.getElementById("simulationStage").textContent =
+        "Ready to Start";
+
+    document.getElementById("simulationDescription").textContent =
+        "Click Start Simulation to see how data travels through the OSI layers.";
+
+    document.getElementById("simulationPDU").textContent =
+        "Waiting for simulation...";
+
+    document.getElementById("dataPacket").textContent =
+        "ORIGINAL DATA";
+}
+
+
+
+        createLayerButtons();
+        showLayer();
+
+// Automatic module completion tracking
+localStorage.setItem("completedModules",
+    JSON.stringify([
+        ...new Set([
+            ...JSON.parse(localStorage.getItem("completedModules") || "[]"),
+            "osi"
+        ])
+    ])
+);
+
+    </script>
+</body>
+</html>
